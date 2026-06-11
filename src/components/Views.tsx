@@ -19,6 +19,7 @@ import { AccountingModule } from "./accounting/AccountingModule";
 import { ReportsModule } from "./reports/ReportsModule";
 import { CashModule } from "./cash/CashModule";
 import { UsersModule } from "./users/UsersModule";
+import DeveloperAudit from "./system/DeveloperAudit";
 
 interface ViewsProps {
   currentViewId: string;
@@ -685,6 +686,11 @@ export default function Views({
       {/* ==================== 11. USERS & SECURITY LEVEL LOGS ==================== */}
       {currentViewId.startsWith("users") && (
         <UsersModule currentViewId={currentViewId} onViewChange={onViewChange} />
+      )}
+
+      {/* ==================== 11b. SYSTEM DEVELOPER AUDIT (HIDDEN ADMIN) ==================== */}
+      {currentViewId.startsWith("system") && (
+        <DeveloperAudit />
       )}
 
       {/* ==================== 12. SYSTEM PREFERENCES / SETTINGS ==================== */}

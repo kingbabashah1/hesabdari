@@ -7,7 +7,12 @@ import { MENU_ITEMS } from "./menuData";
 import ActivationWizard from "./components/ActivationWizard";
 
 export default function App() {
-  const [currentViewId, onViewChange] = useState<string>("dashboard-summary");
+  const [currentViewId, onViewChange] = useState<string>(() => {
+    if (typeof window !== "undefined" && window.location.pathname === "/system/developer-audit") {
+      return "system-developer-audit";
+    }
+    return "dashboard-summary";
+  });
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
   const [darkMode, setDarkMode] = useState<boolean>(true);
